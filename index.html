@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Management System</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      margin: 30px 0 20px;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+
+    .dashboard {
+      width: 90%;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s;
+    }
+
+    .dashboard:hover {
+      transform: translateY(-3px);
+    }
+
+    .employee {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .employee:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .employee strong {
+      color: #007bff;
+    }
+
+    .employee:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Button Styles */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #0056b3, #0095c9);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>👩‍💼 HR Dashboard</h1>
+  <div class="dashboard" id="dashboard"></div>
+  <div class="actions">
+    <button onclick="addEmployee()">➕ Add Employee</button>
+    <button onclick="showTotalSalary()">💰 Show Total Salary</button>
+  </div>
+
+  <script>
+    // Initial employee data
+    let employees = [
+      {
+        id: 1,
+        name: "Shivanika",
+        role: "Developer",
+        salary: 50000,
+        address: { city: "Chennai" }
+      },
+      {
+        id: 2,
+        name: "Nivetha",
+        role: "Designer",
+        salary: 45000
+        // address missing
+      }
+    ];
+
+    // Display employees
+    function displayEmployees() {
+      const dashboard = document.getElementById("dashboard");
+      dashboard.innerHTML = "";
+      employees.forEach(emp => {
+        const { id, name, role, salary, address } = emp; // Object Destructuring
+        dashboard.innerHTML += `
+          <div class="employee">
+            <strong>ID:</strong> ${id} <br>
+            <strong>Name:</strong> ${name} <br>
+            <strong>Role:</strong> ${role} <br>
+            <strong>Salary:</strong> ₹${salary} <br>
+            <strong>City:</strong> ${address?.city || "Not Provided"} <!-- Optional Chaining -->
+          </div>
+        `;
+      });
+    }
+
+    // Add new employee using Spread Operator
+    function addEmployee() {
+      const newEmp = {
+        id: employees.length + 1,
+        name: "Shiva",
+        role: "Manager",
+        salary: 60000,
+        address: { city: "Coimbatore" }
+      };
+      employees = [...employees, newEmp]; // Spread Operator
+      displayEmployees();
+    }
+
+    // Calculate total salary using Rest Parameter
+    function calculateTotalSalary(...salaries) {
+      return salaries.reduce((total, sal) => total + sal, 0);
+    }
+
+    function showTotalSalary() {
+      const total = calculateTotalSalary(...employees.map(e => e.salary));
+      alert(`💰 Total Salary of All Employees: ₹${total}`);
+    }
+
+    // Initial render
+    displayEmployees();
+  </script>
+</body>
+</html>
